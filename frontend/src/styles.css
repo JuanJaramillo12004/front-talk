@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@layer base {
+	:root {
+		--bg: #f6f1ea;
+		--surface: #fffaf3;
+		--surface-2: #efe7dd;
+		--text: #1f1a15;
+		--muted: #6a5f55;
+		--brand: #0f766e;
+		--brand-strong: #0b4f4b;
+	}
+
+	body {
+		@apply min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased;
+		font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+	}
+
+	h1, h2, h3, h4 {
+		font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+	}
+}
+
+@layer components {
+	.card {
+		@apply rounded-2xl bg-[var(--surface)] shadow-sm ring-1 ring-black/5;
+	}
+
+	.btn {
+		@apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold text-white;
+		@apply bg-[var(--brand)] hover:bg-[var(--brand-strong)] transition-colors;
+	}
+
+	.btn-ghost {
+		@apply inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold;
+		@apply text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors;
+	}
+
+	.input {
+		@apply w-full rounded-lg border border-black/10 bg-white/70 px-3 py-2 text-sm;
+		@apply focus:outline-none focus:ring-2 focus:ring-[var(--brand)]/40 focus:border-[var(--brand)];
+	}
+
+	.chip {
+		@apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold;
+		@apply bg-[var(--surface-2)] text-[var(--muted)];
+	}
+}

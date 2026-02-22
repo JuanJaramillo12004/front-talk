@@ -1,0 +1,28 @@
+<h1>{{ title() }}</h1>
+
+<h3>Chat privado</h3>
+
+@if (ws.connected()) {
+
+  @for (msg of ws.messages(); track $index) {
+    <div>
+      @if (msg.sender === +userId) {
+        <b>Tú:</b>
+      } @else {
+        <b>Usuario {{ msg.sender }}:</b>
+      }
+      {{ msg.content }}
+    </div>
+  }
+
+  <input
+    [value]="chatInput"
+    (input)="chatInput = $any($event.target).value"
+    placeholder="Mensaje"
+  />
+
+  <button (click)="sendChat()">Enviar</button>
+
+} @else {
+  <p>🔴 WebSocket desconectado</p>
+}

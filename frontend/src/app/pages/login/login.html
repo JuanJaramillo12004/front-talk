@@ -1,0 +1,43 @@
+<div class="min-h-screen px-4 py-10 flex items-center justify-center">
+  <div class="card w-full max-w-md p-6 sm:p-8 space-y-6">
+    <div class="space-y-1">
+      <h2 class="text-2xl font-semibold">FrontTalk</h2>
+      <p class="text-sm text-[var(--muted)]">
+        Inicia sesion para chatear en tiempo real.
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      <div class="space-y-2">
+        <label class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          Usuario
+        </label>
+        <input
+          class="input"
+          placeholder="Tu usuario"
+          [value]="username"
+          (input)="username = $any($event.target).value"
+        />
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          Contrasena
+        </label>
+        <input
+          class="input"
+          type="password"
+          placeholder="••••••••"
+          [value]="password"
+          (input)="password = $any($event.target).value"
+        />
+      </div>
+    </div>
+
+    <button class="btn w-full" (click)="login()">Entrar</button>
+
+    @if (error) {
+      <p class="text-sm text-red-600">{{ error }}</p>
+    }
+  </div>
+</div>
